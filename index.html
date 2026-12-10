@@ -323,7 +323,7 @@ const saveMine=()=>{try{localStorage.setItem('norai-mine',JSON.stringify(mine))}
 const isMine=c=>mine.some(m=>m.id===c.id);
 const cl=g=>claims.filter(c=>c.giftId===g.id);
 const raised=g=>cl(g).reduce((a,c)=>a+(+c.amount||0),0);
-const state=g=>g.kind==='fund'?(g.target>0&&raised(g)>=g.target?'full':'open'):(cl(g).length>=(+g.qty||1)?'taken':'open');
+const state=g=>g.kind==='fund'?(g.target>0&&raised(g)>=g.target?'full':'open'):(g.qty!==0&&cl(g).length>=(+g.qty||1)?'taken':'open');
 const priceOf=g=>g.kind==='fund'?+g.target||0:+g.price||0;
 
 /* demo duomenys, kol neprijungta prie Google Sheets */
@@ -368,8 +368,8 @@ function card(g){
     acts=st==='full'?'':`<button class="btn" type="button" data-act="give" data-id="${esc(g.id)}">Prisidedu</button>`;
     acts+=my.map(m=>`<button class="btn ghost small" type="button" data-act="cancel" data-cid="${esc(m.id)}">Atšaukti mano ${eur(m.amount)}</button>`).join('');
   }else{
-    const q=+g.qty||1,own=my.length>0,others=cs.filter(c=>!isMine(c)).map(c=>esc(c.name)).join(', ');
-    if(q>1)extra=`<div class="mtext">Gali pasirinkti <b>${q}</b> žmonės · pasirinko <b>${cs.length}</b></div>`;
+    const q=g.qty===0?0:(+g.qty||1),own=my.length>0,others=cs.filter(c=>!isMine(c)).map(c=>esc(c.name)).join(', ');
+    if(q!==1)extra=`<div class="mtext">Gali pasirinkti <b>${q||'bet kiek'}</b> ${q?'žmonės':'žmonių'} · pasirinko <b>${cs.length}</b></div>`;
     if(cs.length)status=`<div class="status ${own?'mine':''}">${own?'Tu dovanoji šią dovaną'+(others?' · taip pat: '+others:''):'Dovanoja: '+others}</div>`;
     if(own)acts=`<button class="btn ghost" type="button" data-act="cancel" data-cid="${esc(my[0].id)}">Atšaukti</button>`;
     else if(st==='open')acts=`<button class="btn" type="button" data-act="give" data-id="${esc(g.id)}">Dovanoju</button>`;
