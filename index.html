@@ -378,7 +378,7 @@ function card(g){
   return `<article class="tag ${st}">${rib}<div class="pic">${img}</div><div class="body">
     <span class="kind">${KIND[g.kind]||'Dovana'}</span><h3>${esc(g.name)}</h3>
     ${g.desc?`<p class="desc">${esc(g.desc)}</p>`:''}
-    <div class="row">${g.kind==='fund'?'':`<b class="price">${priceOf(g)?eur(priceOf(g)):'—'}</b>`}${link}</div>
+    <div class="row">${g.kind==='fund'?'':priceOf(g)?`<b class="price">${eur(priceOf(g))}</b>`:g.kind==='card'?'<span class="mtext">Suma — kokią nori</span>':''}${link}</div>
     ${extra}${status}${acts?`<div class="acts">${acts}</div>`:''}</div></article>`;
 }
 function render(){
