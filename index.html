@@ -160,8 +160,8 @@ footer{text-align:center;padding:28px 16px 40px;color:var(--mute);font-size:14px
 .bar .in{background:var(--card);border-radius:18px;box-shadow:0 10px 28px rgb(120 10 50/.14);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px}
 .chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--rasp);color:light-dark(#fff,#2a0812);border-color:var(--rasp)}
-.bar select{margin-left:auto;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-size:16px}
-@media(max-width:600px){.bar select{margin-left:0;flex:1}}
+.bar select{margin-left:auto;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ff4f8b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);padding:0 42px 0 16px;font-size:16px;font-weight:600;appearance:none;-webkit-appearance:none;cursor:pointer}
+@media(max-width:600px){.bar select{margin-left:0;flex:1 1 100%}}
 </style>
 <div class="whead"><div class="wrap">
   <h1>Norų sąrašas</h1>
@@ -177,7 +177,7 @@ footer{text-align:center;padding:28px 16px 40px;color:var(--mute);font-size:14px
 </div></div>
 
 <style>
-.list{padding:28px 0 64px}
+.list{padding-top:28px;padding-bottom:64px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:24px}
 .tag{background:var(--card);border-radius:26px;position:relative;display:flex;flex-direction:column;box-shadow:0 12px 30px rgb(120 10 50/.1);overflow:hidden;padding:14px 14px 0;transition:transform .2s}
 .tag:hover{transform:translateY(-3px)}
