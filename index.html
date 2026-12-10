@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gimtadienio kvietimas</title>
+<meta name="description" content="Gimtadienio kvietimas ir norų sąrašas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&family=Playfair+Display:ital,wght@1,600&display=swap">
+<style>
+/* VOICE: mergaitiška, žaisminga, vakarėliška — bet tvarkinga.
+   IDEA: rožinis vakarėlio kvietimas-afiša: aura fonas, disko rutulys, banguotos juostos, bėganti eilutė.
+   PICTURE: besisukantis rožinių veidrodėlių disko rutulys su žybsniais.
+   COLOUR/TYPE: avietinė #a51c4a + pudros rožinė #f7d3dd + karšta rožinė #ff4f8b; Poppins 800/900 + Playfair kursyvas.
+   LAYOUT: meniu → aura herojus → avietinė detalių juosta → bėganti eilutė → kvietimas į norų sąrašą; norai — atskiras vaizdas. */
+:root{color-scheme:light dark;--bg:light-dark(#f7d3dd,#24070f);--soft:light-dark(#fbe6ec,#330f1b);--card:light-dark(#fff6f9,#3d1323);--rasp:light-dark(#a51c4a,#ff86aa);--deep:light-dark(#9a1845,#5e0e2a);--ink:light-dark(#5b0f2a,#ffe3ec);--mute:light-dark(#8c4760,#e2aabd);--hot:#ff4f8b;--line:light-dark(#efb9c9,#57223a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.05}
+.it{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600}
+button,input,select,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--rasp);background:var(--rasp);color:light-dark(#fff,#2a0812);font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--rasp)}
+.btn.small{min-height:38px;padding:0 12px;font-size:14px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{background:var(--deep);color:#ffe3ec;text-align:center;font-size:13px;font-weight:600;padding:7px 12px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;min-height:66px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;color:var(--rasp);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:6px}
+.logo svg{width:22px;height:22px}
+.nl{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 6px;border-bottom:2px solid transparent}
+.nl[aria-current=page]{color:var(--rasp);border-color:var(--rasp)}
+@media(max-width:480px){nav .wrap{flex-wrap:nowrap;gap:8px}.logo{font-size:16px}.logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nl{font-size:13px;white-space:nowrap;padding:10px 2px}}
+</style>
+<div class="strip" id="strip">Tu esi pakviesta(-as)! Lauksiu tavęs</div>
+<nav><div class="wrap">
+  <a class="logo" href="#kvietimas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 6l-4.2 5 4.2 5-6.2-2.2L12 20l-1.8-6.2L4 16l4.2-5L4 6l6.2 2.2z"/></svg><span id="logoName">Gimtadienis</span></a>
+  <a class="nl" href="#kvietimas" data-v="kvietimas">Kvietimas</a>
+  <a class="nl" href="#norai" data-v="norai">Norų sąrašas</a>
+</div></nav>
+
+<!-- ============ KVIETIMAS ============ -->
+<section id="v-kvietimas">
+<style>
+.hero{background:radial-gradient(ellipse 70% 80% at 30% 55%,light-dark(#d85a82,#7d1a3d) 0,light-dark(#e99ab3,#4a0f24) 38%,var(--bg) 78%);padding:clamp(36px,6vw,80px) 0 clamp(70px,9vw,120px);position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center}
+.kick{font-size:clamp(20px,2.6vw,28px);color:light-dark(#fff,#ffd0de);margin:0 0 8px}
+.hero h1{font-weight:900;font-size:clamp(40px,7.2vw,84px);color:light-dark(#fff,#ffe3ec);text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 3px 0 rgb(120 10 50/.25)}
+.hero h1 span{color:light-dark(#8e1440,#ff86aa);text-shadow:none}
+.sub{font-size:18px;margin:16px 0 22px;max-width:44ch;color:light-dark(#5b0f2a,#ffe3ec)}
+.cd{display:flex;gap:10px;flex-wrap:wrap}
+.cd div{background:light-dark(#fff6f9,#3d1323);border-radius:14px;padding:10px 14px;min-width:78px;text-align:center;box-shadow:0 8px 20px rgb(120 10 50/.15)}
+.cd b{display:block;font-size:30px;font-weight:900;color:var(--rasp);line-height:1.1}
+.cd small{font-size:13px;color:var(--mute)}
+.ball{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.ball svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spark{position:absolute;width:26px;height:26px;color:#fff;animation:tw 2.4s ease-in-out infinite}
+.spark svg{width:100%;height:100%}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.wave{display:block;width:100%;height:60px;margin-top:-59px;position:relative}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.ball{max-width:300px;grid-row:1}}
+</style>
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="kick it">Tu esi pakviesta(-as)!</p>
+    <h1>Kviečiu į mano <span>gimtadienį</span></h1>
+    <p class="sub" id="sub">Bus muzikos, blizgučių, skanumynų ir geriausių žmonių. Ateik, švęskim kartu!</p>
+    <div class="cd" id="cd" aria-label="Iki šventės liko"></div>
+  </div>
+  <div class="ball" aria-hidden="true">
+    <svg id="disco" viewBox="-120 -150 240 270"></svg>
+    <span class="spark" style="left:8%;top:18%"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2 10 10 2-10 2-2 10-2-10L0 12l10-2z"/></svg></span>
+    <span class="spark" style="right:6%;top:40%;animation-delay:.8s"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2 10 10 2-10 2-2 10-2-10L0 12l10-2z"/></svg></span>
+    <span class="spark" style="left:22%;bottom:6%;animation-delay:1.5s;width:18px;height:18px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2 10 10 2-10 2-2 10-2-10L0 12l10-2z"/></svg></span>
+  </div>
+</div></div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--deep)" d="M0 30C180 0 360 60 540 30S900 0 1080 30 1320 55 1440 25V60H0z"/></svg>
+
+<style>
+.details{background:var(--deep);color:#ffe3ec;padding:clamp(36px,5vw,64px) 0}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dbox{border:2px solid rgb(255 214 228/.35);border-radius:22px;padding:22px}
+.dbox .lab{font-size:14px;opacity:.85}
+.dbox .val{font-weight:900;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin-top:4px;color:#fff}
+.dbox .ex{font-size:15px;opacity:.9;margin-top:4px}
+.dacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dacts .btn{background:#ffd6e4;color:#7d1236;border-color:#ffd6e4}
+.dacts .btn.ghost{background:transparent;color:#ffd6e4}
+.dress{margin-top:18px;font-size:16px}
+@media(max-width:760px){.dgrid{grid-template-columns:1fr}}
+</style>
+<div class="details"><div class="wrap">
+  <div class="dgrid">
+    <div class="dbox"><div class="lab">Kada</div><div class="val" id="dDate"></div><div class="ex" id="dDay"></div></div>
+    <div class="dbox"><div class="lab">Kelintą</div><div class="val" id="dTime"></div><div class="ex">rinksimės nuo šio laiko</div></div>
+    <div class="dbox"><div class="lab">Kur</div><div class="val" id="dAddr"></div><div class="ex">iki susitikimo!</div></div>
+  </div>
+  <p class="dress" id="dress" hidden></p>
+  <div class="dacts">
+    <a class="btn" id="mapLink" target="_blank" rel="noopener">Atidaryti žemėlapyje ↗</a>
+    <a class="btn ghost" id="calLink" target="_blank" rel="noopener">Įsidėti į Google kalendorių ↗</a>
+  </div>
+</div></div>
+
+<style>
+.marq{background:var(--soft);overflow:hidden;border-block:2px solid var(--line);padding:14px 0}
+.marq .tr{display:flex;width:max-content;animation:mq 28s linear infinite}
+.marq span{font-weight:900;font-size:clamp(22px,3vw,34px);color:var(--rasp);white-space:nowrap;padding-right:28px;text-transform:uppercase}
+.marq i{font-style:normal;color:var(--hot);padding:0 16px}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
+
+<style>
+.wish{padding:clamp(44px,6vw,84px) 0}
+.wcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--card);border-radius:30px;padding:clamp(22px,4vw,44px);box-shadow:0 16px 40px rgb(120 10 50/.12)}
+.flower{width:clamp(120px,18vw,190px);color:var(--rasp)}
+.wcard h2{font-weight:900;font-size:clamp(30px,4.4vw,48px);color:var(--rasp);text-transform:uppercase}
+.wcard p{margin:10px 0 20px;max-width:56ch}
+.note{font-size:17px}
+footer{text-align:center;padding:28px 16px 40px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.wcard{grid-template-columns:1fr;text-align:center}.flower{margin:0 auto}}
+</style>
+<div class="wish"><div class="wrap">
+  <div class="wcard">
+    <svg class="flower" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor">
+      <ellipse cx="50" cy="24" rx="16" ry="24"/><ellipse cx="50" cy="76" rx="16" ry="24"/><ellipse cx="24" cy="50" rx="24" ry="16"/><ellipse cx="76" cy="50" rx="24" ry="16"/>
+      <ellipse cx="32" cy="32" rx="16" ry="22" transform="rotate(-45 32 32)"/><ellipse cx="68" cy="68" rx="16" ry="22" transform="rotate(-45 68 68)"/><ellipse cx="68" cy="32" rx="16" ry="22" transform="rotate(45 68 32)"/><ellipse cx="32" cy="68" rx="16" ry="22" transform="rotate(45 32 68)"/></g>
+      <circle cx="50" cy="50" r="17" fill="#ffd6e4"/><path d="M50 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ff4f8b"/></svg>
+    <div>
+      <h2>Nežinai, ką padovanoti?</h2>
+      <p class="note" id="note">Susidėjau norų sąrašą — išsirink, pasižymėk, ir niekas nedovanos to paties.</p>
+      <a class="btn" href="#norai">Žiūrėti norų sąrašą →</a>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ NORAI ============ -->
+<section id="v-norai" hidden>
+<style>
+.whead{background:radial-gradient(ellipse 60% 120% at 80% 0,light-dark(#e58aa7,#6d1534) 0,var(--bg) 70%);padding:clamp(30px,5vw,60px) 0 60px}
+.whead h1{font-weight:900;font-size:clamp(34px,6vw,64px);color:var(--rasp);text-transform:uppercase}
+.how{margin:12px 0 0;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stats span{background:var(--card);border-radius:14px;padding:8px 14px;font-size:14px;color:var(--mute)}
+.stats b{color:var(--rasp);font-weight:900;font-size:20px;margin-right:4px}
+.demo{margin:16px 0 0;background:var(--card);border:2px dashed var(--hot);border-radius:14px;padding:10px 14px;font-size:14px;max-width:70ch}
+.bar{position:relative;z-index:1;margin-top:-28px}
+.bar .in{background:var(--card);border-radius:18px;box-shadow:0 10px 28px rgb(120 10 50/.14);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rasp);color:light-dark(#fff,#2a0812);border-color:var(--rasp)}
+.bar select{margin-left:auto;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-size:16px}
+@media(max-width:600px){.bar select{margin-left:0;flex:1}}
+</style>
+<div class="whead"><div class="wrap">
+  <h1>Norų sąrašas</h1>
+  <p class="how">Pasirink dovaną, spausk <b>„Dovanoju“</b> ir įrašyk vardą — kiti iškart matys, kad ji užimta. Į pinigų fondus gali prisidėti bet kokia suma.</p>
+  <div class="stats" id="stats"></div>
+  <p class="demo" id="demo" hidden>Demonstracinis režimas: svetainė dar neprijungta prie Google Sheets, todėl pažymėjimai neišsaugomi. Kaip prijungti — INSTRUKCIJA.md.</p>
+</div></div>
+<div class="wrap bar"><div class="in" role="toolbar" aria-label="Filtrai">
+  <button class="chip" data-f="all" aria-pressed="true">Visi</button>
+  <button class="chip" data-f="open" aria-pressed="false">Laisvi</button>
+  <button class="chip" data-f="taken" aria-pressed="false">Užimti</button>
+  <select id="sort" aria-label="Rikiuoti"><option value="new">Kaip sąraše</option><option value="cheap">Pigiausi viršuje</option><option value="dear">Brangiausi viršuje</option></select>
+</div></div>
+
+<style>
+.list{padding:28px 0 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:24px}
+.tag{background:var(--card);border-radius:26px;position:relative;display:flex;flex-direction:column;box-shadow:0 12px 30px rgb(120 10 50/.1);overflow:hidden;padding:14px 14px 0;transition:transform .2s}
+.tag:hover{transform:translateY(-3px)}
+.pic{aspect-ratio:4/3.4;border-radius:999px 999px 18px 18px;background:radial-gradient(circle at 50% 60%,light-dark(#f2a3bb,#7a1a3c),light-dark(#fbe0e8,#3a1220) 75%);display:grid;place-items:center;color:var(--rasp);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic svg{width:44%;height:auto}
+.body{padding:14px 6px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kind{font-size:13px;font-weight:800;color:var(--hot)}
+.tag h3{font-size:21px;font-weight:800;line-height:1.2}
+.desc{margin:0;color:var(--mute);font-size:15px;white-space:pre-line}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:auto;padding-top:6px}
+.price{font-size:30px;font-weight:900;color:var(--rasp);white-space:nowrap;line-height:1}
+.row a{color:var(--rasp);font-weight:700;font-size:14px}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--hot),var(--rasp));border-radius:99px}
+.mtext{font-size:14px;color:var(--mute)}
+.mtext b{color:var(--ink);white-space:nowrap}
+.status{font-size:14px;font-weight:700;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{flex:1}
+.tag.taken .pic,.tag.full .pic{filter:grayscale(.7);opacity:.5}
+.tag.taken h3,.tag.full h3{opacity:.6}
+.ribbon{position:absolute;top:22px;right:-40px;transform:rotate(35deg);background:var(--hot);color:#fff;font-weight:800;font-size:13px;padding:5px 46px;z-index:2;box-shadow:0 2px 8px rgb(0 0 0/.2)}
+.mine{color:var(--rasp)}
+.empty,.msg{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mute)}
+.empty h2{color:var(--rasp);font-size:28px;margin-bottom:8px}
+.sample{font-size:13px;color:var(--mute);margin:0}
+</style>
+<div class="wrap list"><div class="grid" id="grid"><p class="msg">Kraunamas sąrašas…</p></div></div>
+</section>
+
+<footer>Su meile — iki susitikimo!</footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(60 6 26/.55);display:grid;place-items:center;padding:16px;z-index:10;overflow-y:auto}
+.dlg{background:var(--card);color:var(--ink);border-radius:24px;width:min(100%,470px);padding:24px;box-shadow:0 20px 60px rgb(0 0 0/.35)}
+.dlg h2{font-size:26px;font-weight:900;color:var(--rasp);margin-bottom:6px}
+.dlg p{margin:0 0 14px;color:var(--mute)}
+.dlg label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+.dlg input,.dlg select,.dlg textarea{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:8px 12px;font-size:16px}
+.dlg textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.dlg .acts{margin-top:20px}
+.prev{margin-top:8px;max-height:140px;border-radius:12px;display:block}
+.err{color:var(--rasp);font-weight:700;font-size:14px;min-height:1em;margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--rasp);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:20;max-width:calc(100% - 32px)}
+</style>
+<div class="ov" id="ov" hidden><form class="dlg" id="dlg" novalidate></form></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>{n=+n||0;return n.toLocaleString('lt-LT',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €'};
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const MON=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
+const DAY=['sekmadienis','pirmadienis','antradienis','trečiadienis','ketvirtadienis','penktadienis','šeštadienis'];
+const DEF={when:'2027-01-29T19:00',address:'Ginteiškių g. 35'};
+const KIND={item:'Dovana',fund:'Pinigų fondas',card:'Dovanų čekis'};
+const ICON={
+ item:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="32" rx="5" fill="currentColor"/><rect x="5" y="18" width="54" height="11" rx="4" fill="currentColor"/><rect x="29" y="18" width="6" height="40" fill="#ffd6e4"/><path d="M32 18c-6-10-17-10-15-3 1 4 9 3 15 3zm0 0c6-10 17-10 15-3-1 4-9 3-15 3z" fill="none" stroke="#ffd6e4" stroke-width="3.5"/></svg>',
+ fund:'<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="50" rx="20" ry="7" fill="currentColor"/><rect x="12" y="38" width="40" height="12" fill="currentColor"/><ellipse cx="32" cy="38" rx="20" ry="7" fill="#ffd6e4"/><ellipse cx="36" cy="22" rx="14" ry="5" fill="currentColor"/><rect x="22" y="14" width="28" height="8" fill="currentColor"/><ellipse cx="36" cy="14" rx="14" ry="5" fill="#ffd6e4"/></svg>',
+ card:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="14" width="56" height="36" rx="7" fill="currentColor"/><rect x="38" y="14" width="6" height="36" fill="#ffd6e4"/><rect x="4" y="29" width="56" height="6" fill="#ffd6e4"/><circle cx="41" cy="32" r="6" fill="none" stroke="#fff" stroke-width="3"/></svg>'
+};
+/* ===== NUSTATYMAS: čia įklijuok savo Apps Script „/exec“ nuorodą ===== */
+const API_URL='https://script.google.com/macros/s/AKfycbyBFRklHiDskXiZF98HFJiAGTBfYaysYfVqJc6Cka8MpJ-p7xDZITFJzZpmnWQ_s9U89w/exec';
+/* ===================================================================== */
+let loaded=false,demo=!/^https:\/\/script\.google\.com\//.test(API_URL);
+let gifts=[],claims=[],meta={};
+let filter='all',sort='new',myName='',mine=[];
+try{myName=localStorage.getItem('norai-name')||'';mine=JSON.parse(localStorage.getItem('norai-mine')||'[]')}catch(e){}
+
+/* ---- disco ball ---- */
+const disco=$('#disco'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL=['#f9c6d6','#f29ab6','#e5739a','#d24f7e','#b73565','#ffe4ee','#c9426f','#f5b3c8'];
+const seed=[...Array(600)].map(()=>Math.random());
+function drawBall(rot){
+  const R=100,LA=14,LO=28,L=[-.45,.55,.7],ll=Math.hypot(...L);let s='',k=0;
+  s+='<line x1="0" y1="-150" x2="0" y2="-100" stroke="#b73565" stroke-width="2"/><rect x="-8" y="-108" width="16" height="10" rx="3" fill="#b73565"/>';
+  s+='<circle r="101" fill="#7d1236"/>';
+  for(let i=0;i<LA;i++){const a1=-Math.PI/2+i*Math.PI/LA,a2=a1+Math.PI/LA;
+    for(let j=0;j<LO;j++,k++){let b1=j*2*Math.PI/LO+rot,b2=b1+2*Math.PI/LO;
+      const bm=(b1+b2)/2,am=(a1+a2)/2;if(Math.cos(bm)<=0.02)continue;
+      const P=(a,b)=>[(R*Math.cos(a)*Math.sin(b)).toFixed(1),(R*Math.sin(a)).toFixed(1)];
+      const pts=[P(a1,b1),P(a1,b2),P(a2,b2),P(a2,b1)].map(p=>p.join(',')).join(' ');
+      const n=[Math.cos(am)*Math.sin(bm),-Math.sin(am),Math.cos(am)*Math.cos(bm)];
+      const d=Math.max(0,(n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/ll),r=seed[k%600];
+      const hl=d>.93&&r>.55;const col=hl?'#fff':PAL[Math.floor(r*PAL.length)];
+      s+=`<polygon points="${pts}" fill="${col}" opacity="${(.45+d*.55).toFixed(2)}" stroke="#7d1236" stroke-width=".6"/>`}}
+  s+='<circle r="100" fill="url(#sh)"/><defs><radialGradient id="sh" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#4a0820" stop-opacity=".45"/></radialGradient></defs>';
+  disco.innerHTML=s;
+}
+let rot=0;drawBall(0);
+if(!reduce){let last=0;const tick=t=>{if(t-last>90&&!$('#v-kvietimas').hidden){rot+=.025;drawBall(rot);last=t}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+/* ---- invitation ---- */
+function parseWhen(w){const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(w||'');return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):null}
+const pad=n=>String(n).padStart(2,'0');
+const utc=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z';
+function renderInvite(){
+  const d=(parseWhen(meta.when)||parseWhen(DEF.when)),addr=meta.address||DEF.address,nm=meta.name||'';
+  $('#logoName').textContent=nm?nm+' • gimtadienis':'Gimtadienis';
+  document.title=nm?nm+' — gimtadienio kvietimas':'Gimtadienio kvietimas';
+  if(d){const ds=MON[d.getMonth()].replace(/^./,c=>c.toUpperCase())+' '+d.getDate()+' d.';
+    $('#dDate').textContent=ds;$('#dDay').textContent=DAY[d.getDay()]+', '+d.getFullYear();
+    $('#dTime').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
+    $('#strip').textContent=ds+' · '+pad(d.getHours())+':'+pad(d.getMinutes())+' · '+addr+' — lauksiu tavęs!';
+    const e=new Date(d.getTime()+4*3600e3);
+    $('#calLink').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent((nm?nm+' ':'')+'gimtadienis')+'&dates='+utc(d)+'/'+utc(e)+'&location='+encodeURIComponent(addr);
+    const it=`${ds} <i>✱</i> ${pad(d.getHours())}:${pad(d.getMinutes())} <i>✱</i> Gimtadienis <i>✱</i> Blizgučiai ir šokiai <i>✱</i> `;
+    $('#marq').innerHTML=`<span>${esc(it).replace(/&lt;i&gt;✱&lt;\/i&gt;/g,'<i>✱</i>')}</span>`.repeat(4);
+  }
+  $('#dAddr').textContent=addr;
+  $('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr);
+  if(meta.sub)$('#sub').textContent=meta.sub;
+  if(meta.note)$('#note').textContent=meta.note;
+  $('#dress').hidden=!meta.dress;$('#dress').innerHTML=meta.dress?'<b>Dress code:</b> '+esc(meta.dress):'';
+  tickCd();
+}
+function tickCd(){
+  const d=(parseWhen(meta.when)||parseWhen(DEF.when));if(!d)return;
+  let ms=d-new Date();
+  if(ms<=0){$('#cd').innerHTML='<div><b>Šiandien!</b><small>arba jau buvo</small></div>';return}
+  const D=Math.floor(ms/864e5),H=Math.floor(ms/36e5)%24,M=Math.floor(ms/6e4)%60;
+  $('#cd').innerHTML=[[D,'dienos'],[H,'valandos'],[M,'minutės']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
+}
+setInterval(tickCd,30000);
+
+/* ---- routing ---- */
+function route(){
+  const v=location.hash==='#norai'?'norai':'kvietimas';
+  $('#v-kvietimas').hidden=v!=='kvietimas';$('#v-norai').hidden=v!=='norai';
+  document.querySelectorAll('.nl').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---- wishlist ---- */
+const toast=t=>{const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,3500)};
+const saveMine=()=>{try{localStorage.setItem('norai-mine',JSON.stringify(mine))}catch(e){}};
+const isMine=c=>mine.some(m=>m.id===c.id);
+const cl=g=>claims.filter(c=>c.giftId===g.id);
+const raised=g=>cl(g).reduce((a,c)=>a+(+c.amount||0),0);
+const state=g=>g.kind==='fund'?(g.target>0&&raised(g)>=g.target?'full':'open'):(cl(g).length?'taken':'open');
+const priceOf=g=>g.kind==='fund'?+g.target||0:+g.price||0;
+
+/* demo duomenys, kol neprijungta prie Google Sheets */
+const DEMO={settings:{},gifts:[
+ {id:'d1',kind:'item',name:'Šiltos vilnonės kojinės',desc:'Pavyzdys. Dydis 38–40.',price:15,link:'',img:''},
+ {id:'d2',kind:'fund',name:'Kelionei',desc:'Pavyzdys — prisidėk kiek nori.',target:200,link:'',img:''},
+ {id:'d3',kind:'card',name:'SPA dovanų čekis',desc:'Pavyzdys.',price:60,link:'',img:''}],claims:[{giftId:'d2',name:'Ona',amount:40,id:'x1'}]};
+
+async function api(body){
+  if(demo){
+    const d=DEMO;
+    if(body?.a==='claim'){const id='m'+Math.random().toString(36).slice(2,8);d.claims.push({giftId:body.giftId,name:body.name,amount:+body.amount||0,id});return{ok:true,id,token:'demo',...d}}
+    if(body?.a==='cancel'){d.claims=d.claims.filter(c=>c.id!==body.id);return{ok:true,...d}}
+    return d;
+  }
+  const r=await fetch(API_URL,body?{method:'POST',body:JSON.stringify(body)}:{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.json();
+}
+function apply(d){
+  if(d.settings){meta=d.settings;renderInvite()}
+  if(d.gifts)gifts=d.gifts;
+  if(d.claims){claims=d.claims;const ids=new Set(claims.map(c=>c.id));const before=mine.length;mine=mine.filter(m=>ids.has(m.id));if(mine.length!==before)saveMine()}
+  loaded=true;render();
+}
+
+function renderHead(){
+  const open=gifts.filter(g=>state(g)==='open').length;
+  $('#stats').innerHTML=loaded&&gifts.length?`<span><b>${gifts.length}</b>norai</span><span><b>${open}</b>dar laisvi</span><span><b>${gifts.length-open}</b>jau užimti</span>`:'';
+  $('#demo').hidden=!demo;
+}
+function card(g){
+  const st=state(g),cs=cl(g);
+  const img=typeof g.img==='string'&&/^https:\/\//.test(g.img)?`<img src="${esc(g.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:ICON[g.kind]||ICON.item;
+  const link=typeof g.link==='string'&&/^https:\/\//.test(g.link)?`<a href="${esc(g.link)}" target="_blank" rel="noopener">Kur rasti ↗</a>`:'';
+  let extra='',status='',acts='';
+  const my=cs.filter(isMine);
+  if(g.kind==='fund'){
+    const r=raised(g),t=+g.target||0,pct=t?Math.min(100,r/t*100):0;
+    extra=`<div class="meter" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><div class="mtext">Surinkta <b>${eur(r)}</b> iš <b>${eur(t)}</b>${cs.length?` · prisidėjo ${cs.length}`:''}</div>`;
+    if(cs.length)status=`<div class="status">${cs.map(x=>esc(x.name)).join(', ')}</div>`;
+    acts=st==='full'?'':`<button class="btn" type="button" data-act="give" data-id="${esc(g.id)}">Prisidedu</button>`;
+    acts+=my.map(m=>`<button class="btn ghost small" type="button" data-act="cancel" data-cid="${esc(m.id)}">Atšaukti mano ${eur(m.amount)}</button>`).join('');
+  }else if(cs.length){
+    const own=my.length>0;
+    status=`<div class="status ${own?'mine':''}">${own?'Tu dovanoji šią dovaną':'Dovanoja: '+esc(cs[0].name)}</div>`;
+    if(own)acts=`<button class="btn ghost" type="button" data-act="cancel" data-cid="${esc(my[0].id)}">Atšaukti</button>`;
+  }else acts=`<button class="btn" type="button" data-act="give" data-id="${esc(g.id)}">Dovanoju</button>`;
+  const rib=st==='taken'?'<span class="ribbon">Užimta</span>':st==='full'?'<span class="ribbon">Surinkta</span>':'';
+  return `<article class="tag ${st}">${rib}<div class="pic">${img}</div><div class="body">
+    <span class="kind">${KIND[g.kind]||'Dovana'}</span><h3>${esc(g.name)}</h3>
+    ${g.desc?`<p class="desc">${esc(g.desc)}</p>`:''}
+    <div class="row">${g.kind==='fund'?'':`<b class="price">${priceOf(g)?eur(priceOf(g)):'—'}</b>`}${link}</div>
+    ${extra}${status}${acts?`<div class="acts">${acts}</div>`:''}</div></article>`;
+}
+function render(){
+  renderHead();if(!loaded)return;
+  let list=gifts.slice();
+  if(filter==='open')list=list.filter(g=>state(g)==='open');
+  if(filter==='taken')list=list.filter(g=>state(g)!=='open');
+  list.sort(sort==='cheap'?(a,b)=>priceOf(a)-priceOf(b):sort==='dear'?(a,b)=>priceOf(b)-priceOf(a):(a,b)=>(a.order??0)-(b.order??0));
+  if(!gifts.length){$('#grid').innerHTML=`<div class="empty"><h2>Norų dar nėra</h2><p>Užsuk šiek tiek vėliau.</p></div>`;return}
+  $('#grid').innerHTML=list.length?list.map(card).join(''):'<p class="msg">Šiame filtre nieko nėra.</p>';
+}
+
+/* ---- dialogs ---- */
+const ov=$('#ov'),dlg=$('#dlg');
+const close=()=>{ov.hidden=true;dlg.innerHTML='';dlg.onsubmit=null};
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+function open(html,onSubmit){
+  dlg.innerHTML=html+'<p class="err" id="err"></p>';ov.hidden=false;
+  dlg.querySelector('[data-close]')?.addEventListener('click',close);
+  dlg.onsubmit=async e=>{e.preventDefault();const b=dlg.querySelector('[type=submit]');b.disabled=true;b.dataset.t=b.textContent;b.textContent='Saugoma…';
+    try{const r=await onSubmit(new FormData(dlg));if(r)$('#err').textContent=r;else close()}
+    catch(err){$('#err').textContent='Nepavyko išsaugoti — patikrink internetą ir pabandyk dar kartą.'}
+    b.disabled=false;b.textContent=b.dataset.t};
+  setTimeout(()=>dlg.querySelector('input')?.focus(),30);
+}
+const btns=ok=>`<div class="acts"><button class="btn ghost" type="button" data-close>Atšaukti</button><button class="btn" type="submit">${ok}</button></div>`;
+const saveName=n=>{myName=n;try{localStorage.setItem('norai-name',n)}catch(e){}};
+async function doClaim(g,n,a){
+  saveName(n);
+  const d=await api({a:'claim',giftId:g.id,name:n,amount:a});
+  if(d.ok){mine.push({id:d.id,token:d.token,giftId:g.id,amount:a||0});saveMine()}
+  apply(d);
+  if(d.error)return d.error;
+  toast(g.kind==='fund'?'Ačiū! Tavo įnašas pažymėtas.':'Puiku! Dovana pažymėta kaip užimta.');
+}
+function giveDialog(g){
+  if(g.kind==='fund'){
+    const left=Math.max(0,(+g.target||0)-raised(g));
+    open(`<h2>${esc(g.name)}</h2><p>Liko surinkti ${eur(left)}. Įrašyk vardą ir kiek nori prisidėti.</p>
+      <label for="f-n">Tavo vardas</label><input id="f-n" name="n" required maxlength="40" autocomplete="name" value="${esc(myName)}">
+      <label for="f-a">Suma, €</label><input id="f-a" name="a" type="number" inputmode="decimal" min="1" step="1" required value="${left&&left<20?left:20}">${btns('Prisidedu')}`,
+      async fd=>{const n=fd.get('n').trim(),a=+fd.get('a');if(!n)return'Įrašyk vardą.';if(!(a>0))return'Įrašyk sumą.';return doClaim(g,n,a)});
+  }else{
+    open(`<h2>${esc(g.name)}</h2><p>Kiti matys, kad šią dovaną jau kažkas dovanoja.</p>
+      <label for="f-n">Tavo vardas</label><input id="f-n" name="n" required maxlength="40" autocomplete="name" value="${esc(myName)}">${btns('Dovanoju')}`,
+      async fd=>{const n=fd.get('n').trim();if(!n)return'Įrašyk vardą.';return doClaim(g,n,0)});
+  }
+}
+
+$('#grid').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='give'){const g=gifts.find(x=>x.id===b.dataset.id);if(g)giveDialog(g)}
+  if(b.dataset.act==='cancel'){
+    const m=mine.find(x=>x.id===b.dataset.cid);if(!m)return;
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tikrai atšaukti?';return}
+    b.disabled=true;
+    try{const d=await api({a:'cancel',id:m.id,token:m.token});mine=mine.filter(x=>x.id!==m.id);saveMine();apply(d);toast('Atšaukta.')}
+    catch(err){b.disabled=false;toast('Nepavyko — pabandyk dar kartą.')}
+  }
+});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{filter=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}));
+$('#sort').addEventListener('change',e=>{sort=e.target.value;render()});
+
+route();renderInvite();
+async function load(){
+  try{apply(await api())}
+  catch(err){if(!loaded)$('#grid').innerHTML='<p class="msg">Nepavyko įkelti norų sąrašo. Perkrauk puslapį.</p>'}
+}
+load();
+setInterval(()=>{if(document.visibilityState==='visible'&&ov.hidden)load()},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+}
+</script>
+</body>
+</html>
