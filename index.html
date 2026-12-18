@@ -366,13 +366,12 @@ function card(g){
   if(g.kind==='fund'){
     const r=raised(g),t=+g.target||0,pct=t?Math.min(100,r/t*100):0;
     extra=`<div class="meter" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><div class="mtext">Surinkta <b>${eur(r)}</b> iš <b>${eur(t)}</b>${cs.length?` · prisidėjo ${cs.length}`:''}</div>`;
-    if(cs.length)status=`<div class="status">${cs.map(x=>esc(x.name)).join(', ')}</div>`;
     acts=st==='full'?'':`<button class="btn" type="button" data-act="give" data-id="${esc(g.id)}">Prisidedu</button>`;
     acts+=my.map(m=>`<button class="btn ghost small" type="button" data-act="cancel" data-cid="${esc(m.id)}">Atšaukti mano ${eur(m.amount)}</button>`).join('');
   }else{
     const q=g.qty===0?0:(+g.qty||1),own=my.length>0,others=cs.filter(c=>!isMine(c)).map(c=>esc(c.name)).join(', ');
     if(q!==1)extra=`<div class="mtext">Gali pasirinkti <b>${q||'bet kiek'}</b> ${q?'žmonės':'žmonių'} · pasirinko <b>${cs.length}</b></div>`;
-    if(cs.length)status=`<div class="status ${own?'mine':''}">${own?'Tu dovanoji šią dovaną'+(others?' · taip pat: '+others:''):'Dovanoja: '+others}</div>`;
+    if(cs.length)status=`<div class="status ${own?'mine':''}">${own?'Tu dovanoji šią dovaną':'Kažkas jau dovanoja'}</div>`;
     if(own)acts=`<button class="btn ghost" type="button" data-act="cancel" data-cid="${esc(my[0].id)}">Atšaukti</button>`;
     else if(st==='open')acts=`<button class="btn" type="button" data-act="give" data-id="${esc(g.id)}">Dovanoju</button>`;
   }
