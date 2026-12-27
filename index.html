@@ -165,7 +165,7 @@ footer{text-align:center;padding:28px 16px 40px;color:var(--mute);font-size:14px
 </style>
 <div class="whead"><div class="wrap">
   <h1>Norų sąrašas</h1>
-  <p class="how">Pasirink dovaną, spausk <b>„Dovanoju“</b> ir įrašyk vardą — kiti iškart matys, kad ji užimta. Į pinigų fondus gali prisidėti bet kokia suma.</p>
+  <p class="how">Pasirink dovaną, spausk <b>„Dovanoju“</b> ir įrašyk vardą — kiti iškart matys, kad ji užimta.</p>
   <div class="stats" id="stats"></div>
   <p class="demo" id="demo" hidden>Demonstracinis režimas: svetainė dar neprijungta prie Google Sheets, todėl pažymėjimai neišsaugomi. Kaip prijungti — INSTRUKCIJA.md.</p>
 </div></div>
@@ -324,8 +324,9 @@ const saveMine=()=>{try{localStorage.setItem('norai-mine',JSON.stringify(mine))}
 const isMine=c=>mine.some(m=>m.id===c.id);
 const cl=g=>claims.filter(c=>c.giftId===g.id);
 const raised=g=>cl(g).reduce((a,c)=>a+(+c.amount||0),0);
-const state=g=>g.kind==='fund'?(g.target>0&&raised(g)>=g.target?'full':'open'):(g.qty!==0&&cl(g).length>=(+g.qty||1)?'taken':'open');
-const priceOf=g=>g.kind==='fund'?+g.target||0:+g.price||0;
+const F=g=>g.kind==='fund'&&!g.simple;
+const state=g=>F(g)?(g.target>0&&raised(g)>=g.target?'full':'open'):(g.qty!==0&&cl(g).length>=(+g.qty||1)?'taken':'open');
+const priceOf=g=>F(g)?+g.target||0:+g.price||0;
 
 /* demo duomenys, kol neprijungta prie Google Sheets */
 const DEMO={settings:{},gifts:[
@@ -346,7 +347,7 @@ async function api(body){
 }
 function apply(d){
   if(d.settings){meta=d.settings;renderInvite()}
-  if(d.gifts)gifts=d.gifts;
+  if(d.gifts)gifts=d.gifts.map(g=>g.kind==='fund'&&!(+g.target>0)?{...g,qty:0,simple:true}:g);
   if(d.claims){claims=d.claims;const ids=new Set(claims.map(c=>c.id));const before=mine.length;mine=mine.filter(m=>ids.has(m.id));if(mine.length!==before)saveMine()}
   loaded=true;render();
   try{if(!demo&&d.gifts)localStorage.setItem('norai-cache',JSON.stringify({settings:d.settings,gifts:d.gifts,claims:d.claims}))}catch(e){}
@@ -363,7 +364,7 @@ function card(g){
   const link=typeof g.link==='string'&&/^https:\/\//.test(g.link)?`<a href="${esc(g.link)}" target="_blank" rel="noopener">Kur rasti ↗</a>`:'';
   let extra='',status='',acts='';
   const my=cs.filter(isMine);
-  if(g.kind==='fund'){
+  if(F(g)){
     const r=raised(g),t=+g.target||0,pct=t?Math.min(100,r/t*100):0;
     extra=t?`<div class="meter" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><div class="mtext">Surinkta <b>${eur(r)}</b> iš <b>${eur(t)}</b>${cs.length?` · prisidėjo ${cs.length}`:''}</div>`:`<div class="mtext">Suma — kokią nori${cs.length?` · jau prisidėjo <b>${cs.length}</b>`:''}</div>`;
     acts=st==='full'?'':`<button class="btn" type="button" data-act="give" data-id="${esc(g.id)}">Prisidedu</button>`;
@@ -379,7 +380,7 @@ function card(g){
   return `<article class="tag ${st}">${rib}<div class="pic">${img}</div><div class="body">
     <span class="kind">${KIND[g.kind]||'Dovana'}</span><h3>${esc(g.name)}</h3>
     ${g.desc?`<p class="desc">${esc(g.desc)}</p>`:''}
-    <div class="row">${g.kind==='fund'?'':priceOf(g)?`<b class="price">${eur(priceOf(g))}</b>`:g.kind==='card'?'<span class="mtext">Suma — kokią nori</span>':''}${link}</div>
+    <div class="row">${F(g)?'':priceOf(g)?`<b class="price">${eur(priceOf(g))}</b>`:g.kind==='card'?'<span class="mtext">Suma — kokią nori</span>':''}${link}</div>
     ${extra}${status}${acts?`<div class="acts">${acts}</div>`:''}</div></article>`;
 }
 function render(){
@@ -414,10 +415,10 @@ async function doClaim(g,n,a){
   if(d.ok){mine.push({id:d.id,token:d.token,giftId:g.id,amount:a||0});saveMine()}
   apply(d);
   if(d.error)return d.error;
-  toast(g.kind==='fund'?'Ačiū! Tavo įnašas pažymėtas.':'Puiku! Dovana pažymėta kaip užimta.');
+  toast(F(g)||g.simple?'Ačiū! Tavo įnašas pažymėtas.':'Puiku! Dovana pažymėta kaip užimta.');
 }
 function giveDialog(g){
-  if(g.kind==='fund'){
+  if(F(g)){
     const left=Math.max(0,(+g.target||0)-raised(g));
     open(`<h2>${esc(g.name)}</h2>${+g.target?`<p>Liko surinkti ${eur(left)}. Įrašyk vardą ir kiek nori prisidėti.</p>`:'<p>Įrašyk vardą. Sumą pasirinksi pats(-i), jos čia rašyti nereikia.</p>'}
       <label for="f-n">Tavo vardas</label><input id="f-n" name="n" required maxlength="40" autocomplete="name" value="${esc(myName)}">
