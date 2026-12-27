@@ -365,7 +365,7 @@ function card(g){
   const my=cs.filter(isMine);
   if(g.kind==='fund'){
     const r=raised(g),t=+g.target||0,pct=t?Math.min(100,r/t*100):0;
-    extra=`<div class="meter" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><div class="mtext">Surinkta <b>${eur(r)}</b> iš <b>${eur(t)}</b>${cs.length?` · prisidėjo ${cs.length}`:''}</div>`;
+    extra=t?`<div class="meter" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div><div class="mtext">Surinkta <b>${eur(r)}</b> iš <b>${eur(t)}</b>${cs.length?` · prisidėjo ${cs.length}`:''}</div>`:`<div class="mtext">Suma — kokią nori${cs.length?` · jau prisidėjo <b>${cs.length}</b>`:''}</div>`;
     acts=st==='full'?'':`<button class="btn" type="button" data-act="give" data-id="${esc(g.id)}">Prisidedu</button>`;
     acts+=my.map(m=>`<button class="btn ghost small" type="button" data-act="cancel" data-cid="${esc(m.id)}">Atšaukti mano ${eur(m.amount)}</button>`).join('');
   }else{
@@ -419,7 +419,7 @@ async function doClaim(g,n,a){
 function giveDialog(g){
   if(g.kind==='fund'){
     const left=Math.max(0,(+g.target||0)-raised(g));
-    open(`<h2>${esc(g.name)}</h2><p>Liko surinkti ${eur(left)}. Įrašyk vardą ir kiek nori prisidėti.</p>
+    open(`<h2>${esc(g.name)}</h2><p>${+g.target?`Liko surinkti ${eur(left)}. `:''}Įrašyk vardą ir kiek nori prisidėti.</p>
       <label for="f-n">Tavo vardas</label><input id="f-n" name="n" required maxlength="40" autocomplete="name" value="${esc(myName)}">
       <label for="f-a">Suma, €</label><input id="f-a" name="a" type="number" inputmode="decimal" min="1" step="1" required value="${left&&left<20?left:20}">${btns('Prisidedu')}`,
       async fd=>{const n=fd.get('n').trim(),a=+fd.get('a');if(!n)return'Įrašyk vardą.';if(!(a>0))return'Įrašyk sumą.';return doClaim(g,n,a)});
